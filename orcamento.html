@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solicitar proposta — Vexo</title>
+  <meta name="description" content="Conte o seu problema e receba uma proposta personalizada da Vexo: sites, sistemas, apps e plataformas sob medida." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="orcamento.css" />
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vexo-pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
+</head>
+<body class="page-oc">
+
+  <!-- transição entre páginas -->
+  <div class="pt" data-pt-el aria-hidden="true">
+    <div class="pt__panel"></div>
+    <div class="pt__label"><span class="pt__logo"><img src="assets/vexo-logo-white.svg" alt="" /></span><span class="pt__kicker mono"></span><span class="pt__title"></span></div>
+  </div>
+
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" data-nav>
+    <div class="nav__pill">
+      <a href="index.html" class="nav__logo" aria-label="Vexo — início" data-pt="Vexo">
+        <img src="assets/vexo-logo-white.svg" alt="Vexo" width="96" height="19" />
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="index.html#servicos" data-pt="Serviços">Serviços</a>
+        <a href="index.html#processo" data-pt="Processo">Processo</a>
+        <a href="index.html#projetos" data-pt="Projetos">Projetos</a>
+        <a href="index.html#fundadores" data-pt="Quem somos">Quem somos</a>
+        <a href="index.html#faq" data-pt="FAQ">FAQ</a>
+      </nav>
+      <a href="orcamento.html" class="btn btn--blue btn--sm nav__cta" aria-current="page">
+        <span class="btn__label">Diagnóstico</span>
+      </a>
+      <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__sheet" data-sheet>
+      <a href="index.html#servicos" data-pt="Serviços">Serviços</a>
+      <a href="index.html#processo" data-pt="Processo">Processo</a>
+      <a href="index.html#projetos" data-pt="Projetos">Projetos</a>
+      <a href="index.html#fundadores" data-pt="Quem somos">Quem somos</a>
+      <a href="index.html#faq" data-pt="FAQ">FAQ</a>
+      <a href="orcamento.html" class="nav__sheet-cta">Diagnóstico gratuito →</a>
+    </div>
+  </header>
+
+  <main id="main" class="oc">
+    <div class="oc__bg" aria-hidden="true"><div class="hero__grid"></div></div>
+
+    <div class="container oc__grid">
+
+      <!-- ============ ESQUERDA: texto e contato direto ============ -->
+      <aside class="oc__side">
+        <a href="index.html" class="oc__back mono" data-pt="Vexo" data-oc-in><i>←</i> Início</a>
+        <p class="eyebrow" data-oc-in><span class="dot"></span>Primeiro passo · R$ 0</p>
+        <h1 class="oc__title" data-oc-title>Conte o seu problema.</h1>
+        <p class="oc__lead" data-oc-in>
+          Este formulário é o primeiro passo para entendermos o contexto, os objetivos e os desafios do seu negócio.
+          A partir dessas informações, desenhamos uma proposta personalizada, alinhada ao que você realmente precisa.
+        </p>
+
+        <div class="oc__direct" data-oc-in>
+          <h2 class="oc__h">Fale diretamente conosco</h2>
+          <ul class="oc__contacts">
+            <li>
+              <span class="oc__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3.5 16.5l1-3.6A7 7 0 1 1 7.2 15.6l-3.7.9z" /></svg></span>
+              <span><b>WhatsApp:</b> <a href="#" data-whatsapp class="link-u">+55 81 8510-4573</a></span>
+            </li>
+            <li>
+              <span class="oc__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="2" /><path d="m3.5 6 6.5 5 6.5-5" /></svg></span>
+              <span><b>E-mail:</b> <a href="mailto:contato@vexodgt.com" class="link-u">contato@vexodgt.com</a></span>
+            </li>
+            <li>
+              <span class="oc__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 17s5-4.4 5-8.5a5 5 0 0 0-10 0C5 12.600 10 17 10 17z" /><circle cx="10" cy="8.500" r="1.800" /></svg></span>
+              <span><b>Onde estamos:</b> <span class="oc__muted">Recife, PE · Brasil</span></span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- ============ DIREITA: formulário ============ -->
+      <section class="oc__formwrap" aria-labelledby="oc-form-title">
+        <h2 class="sr" id="oc-form-title">Formulário de proposta</h2>
+
+        <form class="oc__form" data-oc-form novalidate autocomplete="on">
+          <!-- isca para robôs: pessoas não veem nem preenchem -->
+          <div class="oc__hp" aria-hidden="true"><label>Site <input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="oc__row">
+            <div class="oc__field" data-oc-in>
+              <label for="f-nome">Nome completo <i>*</i></label>
+              <input id="f-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+            <div class="oc__field" data-oc-in>
+              <label for="f-email">E-mail <i>*</i></label>
+              <input id="f-email" name="email" type="email" placeholder="Seu melhor e-mail" autocomplete="email" inputmode="email" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="oc__row">
+            <div class="oc__field" data-oc-in>
+              <label for="f-whats">WhatsApp com DDD <i>*</i></label>
+              <input id="f-whats" name="whatsapp" type="tel" placeholder="(81) 00000-0000" autocomplete="tel" inputmode="tel" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+            <div class="oc__field" data-oc-in>
+              <label for="f-empresa">Nome da empresa <i>*</i></label>
+              <input id="f-empresa" name="empresa" type="text" placeholder="Nome do seu negócio" autocomplete="organization" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="oc__row">
+            <div class="oc__field" data-oc-in>
+              <label for="f-segmento">Segmento do negócio <i>*</i></label>
+              <input id="f-segmento" name="segmento" type="text" placeholder="Ex.: Restaurante" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+            <div class="oc__field" data-oc-in>
+              <label for="f-tempo">Tempo de mercado <i>*</i></label>
+              <input id="f-tempo" name="tempo" type="text" placeholder="Ex.: 5 anos" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="oc__row">
+            <div class="oc__field" data-oc-in>
+              <label id="f-porte-l">Porte da empresa <i>*</i></label>
+              <div class="oc__ms oc__dd" data-dd>
+                <button type="button" class="oc__ms-btn is-empty" id="f-porte" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-porte-l f-porte-v" data-dd-btn>
+                  <span id="f-porte-v" data-dd-value>Selecione</span>
+                </button>
+                <div class="oc__ms-panel" role="listbox" aria-labelledby="f-porte-l" data-dd-panel>
+                  <button type="button" class="oc__opt oc__opt--single" role="option" aria-selected="false" data-value="Profissional liberal">Profissional liberal</button>
+                  <button type="button" class="oc__opt oc__opt--single" role="option" aria-selected="false" data-value="Micro (2-10 funcionários)">Micro (2-10 funcionários)</button>
+                  <button type="button" class="oc__opt oc__opt--single" role="option" aria-selected="false" data-value="Pequena (10-50 funcionários)">Pequena (10-50 funcionários)</button>
+                  <button type="button" class="oc__opt oc__opt--single" role="option" aria-selected="false" data-value="Média (50-100 funcionários)">Média (50-100 funcionários)</button>
+                  <button type="button" class="oc__opt oc__opt--single" role="option" aria-selected="false" data-value="Grande (mais de 100 funcionários)">Grande (mais de 100 funcionários)</button>
+                </div>
+                <input type="hidden" name="porte" value="" />
+              </div>
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+
+            <div class="oc__field" data-oc-in>
+              <label id="f-sol-l">Quais soluções você precisa? <i>*</i></label>
+              <div class="oc__ms" data-ms>
+                <button type="button" class="oc__ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="f-sol-l f-sol-v" data-ms-btn>
+                  <span id="f-sol-v" data-ms-value>Selecione</span>
+                </button>
+                <div class="oc__ms-panel" role="group" aria-labelledby="f-sol-l" data-ms-panel>
+                  <label class="oc__opt"><input type="checkbox" name="solucoes" value="Landing page" /><i></i>Landing page</label>
+                  <label class="oc__opt"><input type="checkbox" name="solucoes" value="Site institucional" /><i></i>Site institucional</label>
+                  <label class="oc__opt"><input type="checkbox" name="solucoes" value="Sistema sob medida" /><i></i>Sistema sob medida</label>
+                  <label class="oc__opt"><input type="checkbox" name="solucoes" value="Aplicativo" /><i></i>Aplicativo</label>
+                  <label class="oc__opt"><input type="checkbox" name="solucoes" value="Plataforma SaaS" /><i></i>Plataforma SaaS</label>
+                  <label class="oc__opt"><input type="checkbox" name="solucoes" value="ERP" /><i></i>ERP</label>
+                  <label class="oc__opt"><input type="checkbox" name="solucoes" value="Ainda não sei" /><i></i>Ainda não sei</label>
+                </div>
+              </div>
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="oc__row">
+            <div class="oc__field" data-oc-in>
+              <label for="f-invest">Investimento disponível <i>*</i></label>
+              <input id="f-invest" name="investimento" type="text" placeholder="R$ 5.000" inputmode="numeric" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+            <div class="oc__field" data-oc-in>
+              <label for="f-origem">Como você nos encontrou? <i>*</i></label>
+              <input id="f-origem" name="origem" type="text" placeholder="Instagram, Google, indicação…" required />
+              <p class="oc__err" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="oc__field oc__field--full" data-oc-in>
+            <label for="f-msg">Conte qual problema você quer resolver <i>*</i></label>
+            <textarea id="f-msg" name="mensagem" rows="4" placeholder="O que hoje toma o seu tempo ou trava o negócio? Planilhas, retrabalho, vendas perdidas? Quanto mais detalhe, melhor a proposta." required></textarea>
+            <p class="oc__err" aria-live="polite"></p>
+          </div>
+
+          <div class="oc__actions" data-oc-in>
+            <button class="btn btn--white" type="submit" data-oc-submit>
+              <span class="btn__label">Solicitar proposta</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg></span>
+            </button>
+            <p class="oc__note mono">respondemos pelo WhatsApp</p>
+          </div>
+        </form>
+
+        <!-- ============ SUCESSO ============ -->
+        <div class="oc__done" data-oc-done hidden tabindex="-1">
+          <span class="oc__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg></span>
+          <h2 class="oc__done-title" data-oc-done-title>Recebido.</h2>
+          <p class="oc__done-text" data-oc-done-text></p>
+          <div class="oc__done-actions">
+            <a href="#" class="btn btn--blue" data-whatsapp-done target="_blank" rel="noopener">
+              <span class="btn__label">Abrir o WhatsApp</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg></span>
+            </a>
+            <a href="index.html" class="btn btn--ghost" data-pt="Vexo"><span class="btn__label">Voltar ao início</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer footer--slim">
+    <div class="container footer__legal mono">
+      <span>© 2026 Vexo Digital</span><a href="index.html" data-pt="Vexo" class="link-u">Voltar para o início</a><span>De Recife para o Brasil inteiro</span>
+    </div>
+  </footer>
+
+  <!-- cursor líquido -->
+  <div class="cursor" aria-hidden="true" data-cursor-el>
+    <div class="cursor__pos">
+      <div class="cursor__shape"><div class="cursor__fill"></div></div>
+      <div class="cursor__content">
+        <svg class="cursor__ring" viewBox="0 0 120 120"><defs><path id="cring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+          <text><textPath href="#cring">VER PROJETO · VER PROJETO · VER PROJETO ·</textPath></text></svg>
+        <span class="cursor__label" data-cursor-text>Ver projeto</span>
+        <svg class="cursor__arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="shared.js"></script>
+  <script src="orcamento.js"></script>
+</body>
+</html>

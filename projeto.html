@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projeto — Vexo</title>
+  <meta name="description" content="Projeto feito pela Vexo: tecnologia sob medida, do problema ao resultado." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vexo-pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
+</head>
+<body class="page-project">
+
+  <!-- transição entre páginas -->
+  <div class="pt" data-pt-el aria-hidden="true">
+    <div class="pt__panel"></div>
+    <div class="pt__label"><span class="pt__logo"><img src="assets/vexo-logo-white.svg" alt="" /></span><span class="pt__kicker mono"></span><span class="pt__title"></span></div>
+  </div>
+
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" data-nav>
+    <div class="nav__pill">
+      <a href="index.html" class="nav__logo" aria-label="Vexo — início" data-pt="Vexo">
+        <img src="assets/vexo-logo-white.svg" alt="Vexo" width="96" height="19" />
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="index.html#servicos" data-pt="Serviços">Serviços</a>
+        <a href="index.html#processo" data-pt="Processo">Processo</a>
+        <a href="index.html#projetos" data-pt="Projetos" class="is-active">Projetos</a>
+        <a href="index.html#fundadores" data-pt="Quem somos">Quem somos</a>
+        <a href="index.html#faq" data-pt="FAQ">FAQ</a>
+      </nav>
+      <a href="orcamento.html" class="btn btn--blue btn--sm nav__cta" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo" data-magnetic>
+        <span class="btn__label">Diagnóstico</span>
+      </a>
+      <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__sheet" data-sheet>
+      <a href="index.html#servicos" data-pt="Serviços">Serviços</a>
+      <a href="index.html#processo" data-pt="Processo">Processo</a>
+      <a href="index.html#projetos" data-pt="Projetos">Projetos</a>
+      <a href="index.html#fundadores" data-pt="Quem somos">Quem somos</a>
+      <a href="index.html#faq" data-pt="FAQ">FAQ</a>
+      <a href="orcamento.html" class="nav__sheet-cta" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo">Diagnóstico gratuito →</a>
+    </div>
+  </header>
+
+  <main id="main" class="pj">
+
+    <!-- ============ TOPO ============ -->
+    <section class="pj-hero">
+      <div class="pj-hero__bg" aria-hidden="true"><div class="hero__grid"></div></div>
+      <div class="container">
+        <a href="index.html#projetos" class="pj-back mono" data-pt="Projetos" data-pt-kicker="Feito com a Vexo" data-pj-fade><i>←</i> Todos os projetos</a>
+        <p class="eyebrow" data-pj-fade><span class="dot"></span><span data-pj="index"></span>&nbsp;·&nbsp;<span data-pj="type"></span></p>
+        <h1 class="pj-title" data-pj="title" data-pj-title></h1>
+        <p class="pj-lead" data-pj="lead" data-pj-fade></p>
+        <dl class="pj-meta" data-pj-fade>
+          <div><dt class="mono">Tipo</dt><dd data-pj="type"></dd></div>
+          <div><dt class="mono">Serviço</dt><dd data-pj="service"></dd></div>
+          <div><dt class="mono">Para</dt><dd data-pj="for"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ CAPA ============ -->
+    <figure class="pj-cover">
+      <div class="pj-cover__media" data-pj-cover><img data-pj-img alt="" /></div>
+    </figure>
+
+    <!-- ============ HISTÓRIA ============ -->
+    <section class="pj-story section">
+      <div class="container pj-story__grid">
+        <div class="pj-block">
+          <p class="eyebrow" data-reveal><span class="dot"></span>O problema</p>
+          <p class="pj-text" data-pj="problem" data-pj-words></p>
+        </div>
+        <div class="pj-block">
+          <p class="eyebrow" data-reveal><span class="dot"></span>O que a gente construiu</p>
+          <p class="pj-text" data-pj="built" data-pj-words></p>
+        </div>
+      </div>
+      <div class="container">
+        <ul class="pj-features" data-pj-features></ul>
+      </div>
+    </section>
+
+    <!-- ============ EXPLORAR (zoom com scroll) ============ -->
+    <section class="pj-zoom" data-pj-zoom>
+      <div class="pj-zoom__pin">
+        <div class="svc__window pj-window">
+          <div class="svc__bar"><i></i><i></i><i></i><span class="mono" data-pj="url"></span></div>
+          <div class="pj-window__screen"><img data-pj-img data-pj-zoom-img alt="" /></div>
+        </div>
+        <p class="pj-zoom__cap mono">Role para explorar a tela</p>
+      </div>
+    </section>
+
+    <!-- ============ PRÓXIMO ============ -->
+    <a class="pj-next" href="#" data-pj-next data-cursor="project" data-cursor-label="Próximo">
+      <div class="container pj-next__inner">
+        <p class="eyebrow"><span class="dot"></span>Próximo projeto</p>
+        <h2 class="pj-next__title" data-pj-next-title></h2>
+        <div class="pj-next__media"><img data-pj-next-img alt="" /></div>
+      </div>
+    </a>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contato">
+      <div class="cta__frame" data-cta>
+        <div class="cta__glow" aria-hidden="true"></div>
+        <canvas class="fluid fluid--cta" data-fluid="cta"></canvas>
+        <div class="hero__grid" aria-hidden="true"></div>
+        <p class="eyebrow"><span class="dot"></span>Primeiro passo · R$ 0</p>
+        <h2 class="cta__title" data-split>Quer um projeto assim?</h2>
+        <div class="cta__actions">
+          <a href="orcamento.html" class="btn btn--white" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo" data-magnetic>
+            <span class="btn__label">Solicitar proposta</span>
+            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg></span>
+          </a>
+          <a href="#" class="btn btn--ghost" data-whatsapp><span class="btn__label">Falar no WhatsApp</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--slim">
+    <div class="container footer__legal mono">
+      <span>© 2026 Vexo Digital</span><a href="index.html" data-pt="Vexo" class="link-u">Voltar para o início</a><span>De Recife para o Brasil inteiro</span>
+    </div>
+  </footer>
+
+  <!-- cursor líquido -->
+  <div class="cursor" aria-hidden="true" data-cursor-el>
+    <div class="cursor__pos">
+      <div class="cursor__shape"><div class="cursor__fill"></div></div>
+      <div class="cursor__content">
+        <svg class="cursor__ring" viewBox="0 0 120 120"><defs><path id="cring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+          <text><textPath href="#cring">VER PROJETO · VER PROJETO · VER PROJETO ·</textPath></text></svg>
+        <span class="cursor__label" data-cursor-text>Ver projeto</span>
+        <svg class="cursor__arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="fluid.js"></script>
+  <script src="projects.js"></script>
+  <script src="shared.js"></script>
+  <script src="projeto.js"></script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vexo — Tecnologia sob medida</title>
+  <meta name="description" content="Sites, sistemas, apps e plataformas sob medida. Consultoria tech de Recife: primeiro o problema, depois a tecnologia." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vexo-pt'))document.documentElement.classList.add('pt-enter')}catch(e){}
+    /* loader: roda em todo carregamento; só pula quando chega pela transição de um projeto (o painel azul já faz a entrada) */
+    if(document.documentElement.classList.contains('pt-enter'))document.documentElement.setAttribute('data-skip-loader','');
+    else if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    LOADER — espaço reservado para o seu clip-path reveal.
+    Coloque o seu loader aqui dentro. Quando ele terminar,
+    chame:  window.vexoStart()
+    Isso dispara a entrada do hero. Se este div ficar vazio,
+    o site começa sozinho.
+    Dica: quando a pessoa volta de uma página de projeto, o
+    <html> recebe a classe "pt-enter" — o seu loader pode pular
+    nesse caso (a transição de página já cobre a entrada).
+    ============================================================
+  -->
+  <div id="loader" aria-hidden="true">
+    <div class="ld-stage">
+      <div class="ld-art"><img src="assets/loader-art.jpg" alt="" fetchpriority="high" /></div>
+      <div class="ld-text">
+        <div class="ld-captions">
+          <p class="ld-pos ld-c1"><span class="ld-t">Vexo Digital</span></p>
+          <p class="ld-pos ld-c2"><span class="ld-t">Recife · PE</span></p>
+          <p class="ld-pos ld-c3"><span class="ld-t">Consultoria tech</span></p>
+          <p class="ld-pos ld-c4"><span class="ld-t">Role para entrar ↓</span></p>
+        </div>
+        <div class="ld-headline">
+          <span class="ld-pos ld-h1"><span class="ld-t">Tecnologia</span></span>
+          <span class="ld-pos ld-h2"><span class="ld-t">sob</span></span>
+          <span class="ld-pos ld-h3"><span class="ld-t" data-fixed-scale>medida</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- transição entre páginas -->
+  <div class="pt" data-pt-el aria-hidden="true">
+    <div class="pt__panel"></div>
+    <div class="pt__label"><span class="pt__logo"><img src="assets/vexo-logo-white.svg" alt="" /></span><span class="pt__kicker mono"></span><span class="pt__title"></span></div>
+  </div>
+
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <!-- ============ NAV (pílula flutuante) ============ -->
+  <header class="nav" data-nav>
+    <div class="nav__pill">
+      <a href="#top" class="nav__logo" aria-label="Vexo — início">
+        <img src="assets/vexo-logo-white.svg" alt="Vexo" width="96" height="19" />
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Processo</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#fundadores">Quem somos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="orcamento.html" class="btn btn--blue btn--sm nav__cta" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo" data-magnetic>
+        <span class="btn__label" data-text="Diagnóstico">Diagnóstico</span>
+      </a>
+      <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__sheet" data-sheet>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#fundadores">Quem somos</a>
+      <a href="#faq">FAQ</a>
+      <a href="orcamento.html" class="nav__sheet-cta" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo">Diagnóstico gratuito →</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-title="Início">
+      <div class="hero__frame" data-hero-frame>
+        <div class="hero__bg" aria-hidden="true">
+          <img class="hero__art" src="assets/loader-art.jpg" alt="" />
+          <div class="hero__glow hero__glow--a" data-glow-a></div>
+          <div class="hero__glow hero__glow--b" data-glow-b></div>
+          <canvas class="fluid" data-fluid="hero"></canvas>
+          <div class="hero__grid"></div>
+          <div class="hero__grain"></div>
+        </div>
+
+        <div class="hero__content">
+          <p class="eyebrow" data-hero-fade><span class="dot"></span>Consultoria tech · Recife, PE</p>
+          <h1 class="hero__title" data-split="hero">
+            Tecnologia <em>sob medida</em> para o seu negócio
+          </h1>
+          <p class="hero__sub" data-hero-fade>
+            Sites, sistemas, apps e plataformas que fazem o seu negócio vender mais,
+            atender melhor e parar de apagar incêndio.
+          </p>
+          <div class="hero__actions" data-hero-fade>
+            <a href="orcamento.html" class="btn btn--blue" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo" data-magnetic>
+              <span class="btn__label" data-text="Quero um diagnóstico gratuito">Quero um diagnóstico gratuito</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg>
+              </span>
+            </a>
+            <a href="#servicos" class="btn btn--ghost">
+              <span class="btn__label" data-text="Ver o que fazemos">Ver o que fazemos</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="projeto.html?p=pedidos" class="hero__card" data-hero-card data-cursor="project" data-pt="Painel de pedidos e cozinha" data-pt-kicker="Projeto · 01">
+          <div class="hero__card-media">
+            <img src="assets/projects/sistema-pedidos.png" alt="Painel de pedidos feito pela Vexo" />
+          </div>
+          <div class="hero__card-body">
+            <p class="eyebrow eyebrow--sm"><span class="dot"></span>Feito com a Vexo</p>
+            <p class="hero__card-title">Painel de pedidos e cozinha, do jeito que a operação funciona</p>
+            <span class="chip">Sistema sob medida</span>
+          </div>
+        </a>
+
+        <div class="hero__foot" data-hero-fade>
+          <span class="mono">você fala com quem constrói</span>
+          <span class="hero__scroll mono">Role <i aria-hidden="true"></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="O que a gente constrói">
+      <div class="marquee__track" data-marquee>
+        <div class="marquee__row">
+          <span>Landing Page</span><i></i><span>Sistema de pedidos</span><i></i><span>App de delivery</span><i></i>
+          <span>ERP com painel de vendas</span><i></i><span>Plataforma de cursos</span><i></i><span>Dashboard SaaS</span><i></i>
+          <span>Portal do cliente</span><i></i><span>CRM de vendas</span><i></i><span>Controle de estoque</span><i></i>
+          <span>Área de membros</span><i></i><span>Sistema de agendamento</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE + NÚMEROS ============ -->
+    <section class="about section" id="sobre" data-title="Sobre">
+      <div class="container">
+        <p class="eyebrow" data-reveal><span class="dot"></span>Sobre a Vexo</p>
+        <p class="about__statement" data-words>
+          A Vexo é uma consultoria tech de Recife que constrói sites, sistemas, apps e plataformas sob medida.
+          Primeiro o <b class="kw">problema.</b> Depois a <b class="kw">tecnologia.</b>
+        </p>
+
+        <div class="stats">
+          <article class="stat" data-reveal>
+            <p class="stat__num"><span class="stat__pre">R$</span><span data-odo="0"></span></p>
+            <p class="stat__label">Diagnóstico</p>
+            <p class="stat__text">Uma conversa para entender o problema antes de qualquer proposta.</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__num"><span data-odo="100"></span><span class="stat__suf">%</span></p>
+            <p class="stat__label">Sob medida</p>
+            <p class="stat__text">Nada de template com cara de exclusivo. Cada projeto nasce do seu processo.</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__num"><span data-odo="06"></span></p>
+            <p class="stat__label">Formas de construir</p>
+            <p class="stat__text">Do site ao ERP, tudo com quem vai construir, num só parceiro.</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__num"><span data-odo="05"></span></p>
+            <p class="stat__label">Etapas claras</p>
+            <p class="stat__text">Escopo, prazo e preço por escrito. Sem orçamento que cresce sozinho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMA ============ -->
+    <section class="problem section" data-title="O problema">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal><span class="dot"></span>O problema</p>
+          <h2 class="h2" data-split>O seu negócio cresceu. <span class="muted">As ferramentas não.</span></h2>
+        </div>
+        <div class="problem__grid">
+          <article class="pcard" data-reveal>
+            <div class="matrix" data-matrix="sheet" aria-hidden="true"></div>
+            <h3>Tudo depende de planilha</h3>
+            <p>A planilha_final_v7 virou o sistema da empresa. Um erro de fórmula e o dia inteiro vai junto.</p>
+          </article>
+          <article class="pcard" data-reveal>
+            <div class="matrix" data-matrix="chat" aria-hidden="true"></div>
+            <h3>Pedido perdido no WhatsApp</h3>
+            <p>Atendimento, pedido e cobrança misturados na mesma conversa. Ninguém sabe o que já foi feito.</p>
+          </article>
+          <article class="pcard" data-reveal>
+            <div class="matrix" data-matrix="fire" aria-hidden="true"></div>
+            <h3>A equipe apaga incêndio</h3>
+            <p>Em vez de vender e atender, o time passa o dia corrigindo o que o processo deveria resolver sozinho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVIÇOS (abas fixas) ============ -->
+    <section class="services section" id="servicos" data-title="Serviços">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="dot"></span>O que a gente constrói · (06)</p>
+            <h2 class="h2" data-split>Uma solução para cada fase do seu negócio.</h2>
+          </div>
+          <p class="lead" data-reveal>Seis formas de tirar o seu negócio do improviso. Todas com escopo, prazo e preço definidos antes de começar.</p>
+        </div>
+
+        <div class="svc">
+          <ol class="svc__list">
+            <li class="svc__item" data-svc="0">
+              <span class="svc__idx mono">01</span>
+              <div class="svc__body">
+                <h3>Landing Page</h3>
+                <p>Uma página, um objetivo: transformar visita em contato. Feita para campanha, lançamento ou captura de leads.</p>
+                <ul class="tags"><li>Copy orientada a conversão</li><li>Integração com WhatsApp</li><li>SEO</li></ul>
+              </div>
+            </li>
+            <li class="svc__item" data-svc="1">
+              <span class="svc__idx mono">02</span>
+              <div class="svc__body">
+                <h3>Site Institucional</h3>
+                <p>Seu cartão de visita digital, pensado para gerar confiança e levar o visitante até o WhatsApp.</p>
+                <ul class="tags"><li>Design sob medida</li><li>Carregamento rápido</li><li>Responsivo</li></ul>
+              </div>
+            </li>
+            <li class="svc__item" data-svc="2">
+              <span class="svc__idx mono">03</span>
+              <div class="svc__body">
+                <h3>Sistema sob Medida <span class="chip chip--blue">Mais pedido</span></h3>
+                <p>O seu processo, do jeito que ele funciona, num sistema que a equipe realmente usa. Adeus, planilha.</p>
+                <ul class="tags"><li>Pedidos e agendamentos</li><li>Permissões por equipe</li><li>Relatórios</li></ul>
+              </div>
+            </li>
+            <li class="svc__item" data-svc="3">
+              <span class="svc__idx mono">04</span>
+              <div class="svc__body">
+                <h3>Aplicativo</h3>
+                <p>Android e iOS, com foco no que o usuário precisa fazer — e nada além disso.</p>
+                <ul class="tags"><li>Android e iOS</li><li>Notificações</li><li>Área de membros</li></ul>
+              </div>
+            </li>
+            <li class="svc__item" data-svc="4">
+              <span class="svc__idx mono">05</span>
+              <div class="svc__body">
+                <h3>Plataforma SaaS</h3>
+                <p>Para quem quer vender software por assinatura: da primeira versão ao produto pronto para crescer.</p>
+                <ul class="tags"><li>Assinaturas</li><li>Painel do cliente</li><li>Escalável</li></ul>
+              </div>
+            </li>
+            <li class="svc__item" data-svc="5">
+              <span class="svc__idx mono">06</span>
+              <div class="svc__body">
+                <h3>ERP</h3>
+                <p>Estoque, financeiro, vendas e equipe num só lugar. Decisões com número, não com achismo.</p>
+                <ul class="tags"><li>Estoque</li><li>Financeiro</li><li>Vendas e equipe</li></ul>
+              </div>
+            </li>
+          </ol>
+
+          <div class="svc__stage" aria-hidden="true">
+            <div class="svc__window">
+              <div class="svc__bar"><i></i><i></i><i></i><span class="mono" data-svc-url>vexo.app/landing</span></div>
+              <div class="svc__screens">
+                <!-- 0 Landing -->
+                <div class="screen screen--lp is-active">
+                  <div class="lp">
+                    <span class="lp__chip">Lançamento · vagas limitadas</span>
+                    <div class="lp__h"><i style="width:82%"></i><i style="width:58%"></i></div>
+                    <div class="lp__p"><i></i><i style="width:70%"></i></div>
+                    <div class="lp__cta">Garantir vaga</div>
+                    <div class="lp__count mono">07 : 12 : 45</div>
+                  </div>
+                </div>
+                <!-- 1 Site -->
+                <div class="screen screen--site">
+                  <div class="site">
+                    <div class="site__nav"><b>studio.</b><span></span><span></span><span></span></div>
+                    <div class="site__hero"><p>Feito para durar</p><div class="site__img"></div></div>
+                    <div class="site__cols"><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <div class="screen"><img src="assets/projects/sistema-pedidos.png" alt="" decoding="async" /></div>
+                <div class="screen"><img src="assets/projects/app-delivery.webp" alt="" decoding="async" /></div>
+                <div class="screen"><img src="assets/projects/orquestrador-ia.png" alt="" decoding="async" /></div>
+                <div class="screen"><img src="assets/projects/gestao-frota.png" alt="" decoding="async" /></div>
+              </div>
+            </div>
+            <div class="svc__progress"><span data-svc-progress></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESSO (horizontal fixo) ============ -->
+    <section class="process" id="processo" data-process data-title="Processo">
+      <div class="process__pin">
+        <div class="container process__head">
+          <p class="eyebrow" data-reveal><span class="dot"></span>Como a gente trabalha</p>
+          <h2 class="h2" data-split>Do problema ao resultado, <span class="muted">sem caixa-preta.</span></h2>
+        </div>
+        <div class="process__rail">
+          <div class="process__line"><span data-process-line></span></div>
+          <div class="process__track" data-process-track>
+            <article class="step">
+              <p class="step__n mono">Passo 01 · Começo</p>
+              <h3>Diagnóstico</h3>
+              <p>Você conta o problema e a gente entende o que precisa mudar.</p>
+              <span class="chip">Consultoria completa</span>
+            </article>
+            <article class="step">
+              <p class="step__n mono">Passo 02 · Por escrito</p>
+              <h3>Proposta</h3>
+              <p>Escopo, prazo e preço fechados. Nada de orçamento que cresce sozinho.</p>
+              <span class="chip">Roteiro do projeto</span>
+            </article>
+            <article class="step">
+              <p class="step__n mono">Passo 03 · Sem caixa-preta</p>
+              <h3>Construção</h3>
+              <p>Você acompanha e aprova cada etapa.</p>
+              <span class="chip">Colaboração em tempo real</span>
+            </article>
+            <article class="step">
+              <p class="step__n mono">Passo 04 · No ar</p>
+              <h3>Entrega</h3>
+              <p>Tudo testado, funcionando e com treinamento para a equipe.</p>
+              <span class="chip">Documentação</span>
+            </article>
+            <article class="step">
+              <p class="step__n mono">Passo 05 · Depois</p>
+              <h3>Acompanhamento</h3>
+              <p>O projeto não termina na entrega. Termina quando funciona.</p>
+              <span class="chip">Suporte contínuo</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="work section" id="projetos" data-title="Projetos">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="dot"></span>Feito com a Vexo</p>
+            <h2 class="h2" data-split>O próximo pode ser o seu.</h2>
+          </div>
+          <p class="lead" data-reveal>Estamos selecionando poucos projetos. Em troca, pedimos só uma coisa: que você conte o resultado depois.</p>
+        </div>
+
+        <div class="work__grid">
+          <a href="projeto.html?p=pedidos" class="proj proj--lg" data-cursor="project" data-pt="Painel de pedidos e cozinha" data-pt-kicker="Projeto · 01">
+            <div class="proj__media" data-clip><img src="assets/projects/sistema-pedidos.png" alt="Painel de pedidos e cozinha" decoding="async" /></div>
+            <div class="proj__meta"><span class="proj__idx mono">01</span><h3>Painel de pedidos e cozinha</h3><span class="mono">Sistema</span></div>
+          </a>
+          <a href="projeto.html?p=delivery" class="proj" data-cursor="project" data-pt="App de delivery" data-pt-kicker="Projeto · 02">
+            <div class="proj__media" data-clip><img src="assets/projects/app-delivery.webp" alt="App de delivery" decoding="async" /></div>
+            <div class="proj__meta"><span class="proj__idx mono">02</span><h3>App de delivery</h3><span class="mono">Aplicativo</span></div>
+          </a>
+          <a href="projeto.html?p=frota" class="proj" data-cursor="project" data-pt="Gestão de frota" data-pt-kicker="Projeto · 03">
+            <div class="proj__media" data-clip><img src="assets/projects/gestao-frota.png" alt="Gestão de frota" decoding="async" /></div>
+            <div class="proj__meta"><span class="proj__idx mono">03</span><h3>Gestão de frota</h3><span class="mono">Sistema</span></div>
+          </a>
+          <a href="projeto.html?p=agricola" class="proj" data-cursor="project" data-pt="Painel agrícola" data-pt-kicker="Projeto · 04">
+            <div class="proj__media" data-clip><img src="assets/projects/painel-agricola.webp" alt="Painel agrícola" decoding="async" /></div>
+            <div class="proj__meta"><span class="proj__idx mono">04</span><h3>Painel agrícola</h3><span class="mono">Dashboard</span></div>
+          </a>
+          <a href="projeto.html?p=projetos" class="proj" data-cursor="project" data-pt="Gestão de projetos" data-pt-kicker="Projeto · 05">
+            <div class="proj__media" data-clip><img src="assets/projects/gestao-projetos.png" alt="Gestão de projetos" decoding="async" /></div>
+            <div class="proj__meta"><span class="proj__idx mono">05</span><h3>Gestão de projetos</h3><span class="mono">Plataforma</span></div>
+          </a>
+          <a href="projeto.html?p=orquestrador" class="proj proj--lg" data-cursor="project" data-pt="Orquestrador de bots de IA" data-pt-kicker="Projeto · 06">
+            <div class="proj__media" data-clip><img src="assets/projects/orquestrador-ia.png" alt="Orquestrador de bots de IA" decoding="async" /></div>
+            <div class="proj__meta"><span class="proj__idx mono">06</span><h3>Orquestrador de bots de IA</h3><span class="mono">SaaS</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FUNDADORES ============ -->
+    <section class="founders section" id="fundadores" data-title="Quem somos">
+      <div class="container founders__inner">
+        <div class="founders__text">
+          <p class="eyebrow" data-reveal><span class="dot"></span>Por que a Vexo?</p>
+          <h2 class="h2" data-split>Fábrica entrega volume. <span class="muted">A Vexo entrega resultado.</span></h2>
+          <ul class="why">
+            <li data-reveal><b>Sob medida</b><span>Cada projeto nasce do seu processo, não de um modelo pronto.</span></li>
+            <li data-reveal><b>Na velocidade certa</b><span>Velocidade sem direção é só pressa. Prazo combinado é prazo cumprido.</span></li>
+            <li data-reveal><b>Até funcionar</b><span>O projeto não termina na entrega — e a gente continua por perto.</span></li>
+          </ul>
+        </div>
+        <div class="founders__people">
+          <figure class="person" data-reveal>
+            <div class="person__img" data-clip><img src="assets/founder-cleber.webp" alt="Cleber Silva" loading="lazy" /></div>
+            <figcaption><b>Cleber Silva</b><span class="mono">Founder · CEO</span></figcaption>
+          </figure>
+          <figure class="person person--offset" data-reveal>
+            <div class="person__img" data-clip><img src="assets/founder-tiago.webp" alt="Tiago Silva" loading="lazy" /></div>
+            <figcaption><b>Tiago Silva</b><span class="mono">Founder · CTO</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq section" id="faq" data-title="FAQ">
+      <div class="container faq__inner">
+        <div>
+          <p class="eyebrow" data-reveal><span class="dot"></span>Perguntas frequentes</p>
+          <h2 class="h2" data-split>Não achou a sua? <span class="muted">Chama no zap.</span></h2>
+        </div>
+        <div class="acc" data-acc>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false">Quanto custa?<i aria-hidden="true"></i></button>
+            <div class="acc__a"><div><p>Depende do problema, não do tamanho da empresa. O valor fechado vem na proposta, antes de qualquer pagamento.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false">Quanto tempo leva?<i aria-hidden="true"></i></button>
+            <div class="acc__a"><div><p>O prazo exato vem na proposta — e prazo combinado é prazo cumprido.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false">Preciso entender de tecnologia?<i aria-hidden="true"></i></button>
+            <div class="acc__a"><div><p>Não. Você entende do seu negócio; a gente traduz isso em tecnologia. Falamos português, não jargão.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false">Vocês usam template?<i aria-hidden="true"></i></button>
+            <div class="acc__a"><div><p>Não. Cada projeto nasce do seu processo.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__q" aria-expanded="false">Atendem fora de Recife?<i aria-hidden="true"></i></button>
+            <div class="acc__a"><div><p>Sim. Nascemos em Recife e construímos para qualquer lugar. Todo o processo funciona a distância.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contato" data-title="Contato">
+      <div class="cta__frame" data-cta>
+        <div class="cta__glow" aria-hidden="true"></div>
+        <canvas class="fluid fluid--cta" data-fluid="cta"></canvas>
+        <div class="hero__grid" aria-hidden="true"></div>
+        <p class="eyebrow"><span class="dot"></span>Primeiro passo · R$ 0</p>
+        <h2 class="cta__title" data-split>Comece pelo diagnóstico gratuito</h2>
+        <ol class="cta__steps">
+          <li><span class="mono">01</span>Você conta o problema</li>
+          <li><span class="mono">02</span>A gente mapeia o processo</li>
+          <li><span class="mono">03</span>Você recebe o caminho, com escopo e prazo</li>
+        </ol>
+        <div class="cta__actions">
+          <a href="orcamento.html" class="btn btn--white" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo" data-magnetic>
+            <span class="btn__label" data-text="Solicitar proposta">Solicitar proposta</span>
+            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg></span>
+          </a>
+          <a href="#" class="btn btn--ghost" data-whatsapp><span class="btn__label" data-text="Falar no WhatsApp">Falar no WhatsApp</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__top">
+
+      <!-- esquerda: pedido rápido (abre o WhatsApp já com a mensagem) -->
+      <form class="fform" data-fform>
+        <p class="fform__title">Conte o seu problema em uma frase</p>
+        <div class="fform__row">
+          <label class="fform__field"><span class="sr">Seu nome</span><input name="nome" type="text" placeholder="Seu nome" autocomplete="given-name" required /></label>
+          <label class="fform__field"><span class="sr">O que você precisa</span><input name="msg" type="text" placeholder="Ex.: sair da planilha" required /></label>
+        </div>
+        <div class="fform__foot">
+          <label class="fform__check"><input type="checkbox" name="ok" required /><i aria-hidden="true"></i>Quero um diagnóstico gratuito</label>
+          <button class="btn btn--white btn--sm fform__send" type="submit"><span class="btn__label">Enviar no WhatsApp</span></button>
+        </div>
+      </form>
+
+      <!-- direita: colunas de links (viram sanfona no celular) -->
+      <div class="fcols">
+        <nav class="fcol" aria-label="Serviços">
+          <button class="fcol__top" type="button" aria-expanded="false" data-fcol><span>Serviços</span><svg class="fcol__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M5.96 12.1V7H.84V5.2h5.12V.1h1.78v5.1h5.1V7h-5.1v5.1z" /></svg></button>
+          <div class="fcol__body"><ul>
+            <li><a href="#servicos">Landing Page</a></li>
+            <li><a href="#servicos">Site Institucional</a></li>
+            <li><a href="#servicos">Sistema sob Medida</a></li>
+            <li><a href="#servicos">Aplicativo</a></li>
+            <li><a href="#servicos">Plataforma SaaS</a></li>
+            <li><a href="#servicos">ERP</a></li>
+          </ul></div>
+        </nav>
+        <nav class="fcol" aria-label="Empresa">
+          <button class="fcol__top" type="button" aria-expanded="false" data-fcol><span>Empresa</span><svg class="fcol__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M5.96 12.1V7H.84V5.2h5.12V.1h1.78v5.1h5.1V7h-5.1v5.1z" /></svg></button>
+          <div class="fcol__body"><ul>
+            <li><a href="#processo">Processo</a></li>
+            <li><a href="#projetos">Projetos</a><span class="ftag">06</span></li>
+            <li><a href="#fundadores">Quem somos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul></div>
+        </nav>
+        <nav class="fcol" aria-label="Contato">
+          <button class="fcol__top" type="button" aria-expanded="false" data-fcol><span>Contato</span><svg class="fcol__icon" viewBox="0 0 13 13" aria-hidden="true"><path d="M5.96 12.1V7H.84V5.2h5.12V.1h1.78v5.1h5.1V7h-5.1v5.1z" /></svg></button>
+          <div class="fcol__body"><ul>
+            <li><a href="#" data-whatsapp>WhatsApp</a></li>
+            <li><a href="mailto:contato@vexodgt.com">contato@vexodgt.com</a></li>
+            <li><span class="fcol__muted">Recife, PE · Brasil</span></li>
+          </ul></div>
+        </nav>
+        <div class="fpills">
+          <a href="orcamento.html" class="fpill fpill--dark" data-pt="Diagnóstico" data-pt-kicker="Primeiro passo">Diagnóstico</a><a href="#" class="fpill fpill--blue" data-whatsapp>Falar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- wordmark gigante, cortado nas laterais -->
+    <div class="footer__word" data-footer-mark aria-hidden="true">
+      <p class="footer__word-inner">VEXO</p>
+    </div>
+
+    <div class="footer__legal mono">
+      <div class="fchips"><span class="fchip">Recife</span><span class="fchip">PE</span><span class="fchip">Brasil</span></div>
+      <span class="footer__copy">© 2026 Vexo Digital</span>
+      <div class="fchips fchips--right"><span>Feito por</span><a href="#fundadores" class="fchip fchip--blue">Cleber</a><a href="#fundadores" class="fchip fchip--blue">Tiago</a></div>
+    </div>
+  </footer>
+
+  <!-- indicador de seção -->
+  <div class="sec-ind" data-sec-ind aria-hidden="true">
+    <span class="sec-ind__n mono" data-sec-n>01</span>
+    <span class="sec-ind__win"><span class="sec-ind__t mono" data-sec-t>Início</span></span>
+    <span class="sec-ind__bar"><i data-sec-bar></i></span>
+  </div>
+
+  <!-- cursor líquido -->
+  <div class="cursor" aria-hidden="true" data-cursor-el>
+    <div class="cursor__pos">
+      <div class="cursor__shape"><div class="cursor__fill"></div></div>
+      <div class="cursor__content">
+        <svg class="cursor__ring" viewBox="0 0 120 120"><defs><path id="cring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+          <text><textPath href="#cring">VER PROJETO · VER PROJETO · VER PROJETO ·</textPath></text></svg>
+        <span class="cursor__label" data-cursor-text>Ver projeto</span>
+        <svg class="cursor__arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="fluid.js"></script>
+  <script src="shared.js"></script>
+  <script src="loader.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
