@@ -77,12 +77,32 @@
   };
 
   /* ---------- odometer ---------- */
+  function odoWidth(el, d) {
+    const probe = document.createElement('span');
+    probe.textContent = d;
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    el.appendChild(probe);
+    const w = probe.getBoundingClientRect().width;
+    probe.remove();
+    return w;
+  }
+  function odoSettle(c, animate) {
+    const el = c.parentNode;
+    const w = odoWidth(el, c.dataset.d);
+    c.classList.add('is-done');
+    if (animate && window.gsap) gsap.fromTo(c, { width: c.getBoundingClientRect().width }, { width: w, duration: .7, ease: 'power3.out' });
+    else c.style.width = w + 'px';
+  }
   $$('[data-odo]').forEach(el => {
     const val = el.dataset.odo;
     el.classList.add('odo');
     el.setAttribute('aria-label', val);
     const col = '0123456789'.split('').map(n => `<span>${n}</span>`).join('');
     el.innerHTML = val.split('').map(d => `<span class="odo__col" data-d="${d}" aria-hidden="true">${col}${col}</span>`).join('');
+    // quando a roleta para, cada coluna encolhe para a largura do próprio dígito ("1" é mais estreito que "0")
+    const fitCols = () => $$('.odo__col.is-done', el).forEach(c => { c.style.width = odoWidth(el, c.dataset.d) + 'px'; });
+    document.fonts && document.fonts.ready.then(fitCols);
+    window.addEventListener('resize', fitCols);
   });
 
   /* ---------- fluido líquido (hero + CTA) ---------- */
@@ -104,7 +124,7 @@
   if (!hasGsap || reduce) {
     root.classList.remove('js');
     $$('[data-matrix]').forEach(m => lightMatrix(m, true));
-    $$('.odo__col').forEach(c => { c.style.transform = `translateY(-${(+c.dataset.d + 10) * 5}%)`; });
+    $$('.odo__col').forEach(c => { c.style.transform = `translateY(-${(+c.dataset.d + 10) * 5}%)`; odoSettle(c, false); });
     $$('.svc__item').forEach(i => i.classList.add('is-active'));
     window.vexoStart = () => {};
     return;
@@ -303,7 +323,7 @@
       trigger: card, start: 'top 85%', once: true,
       onEnter: () => cols.forEach((c, i) => {
         const d = +c.dataset.d;
-        gsap.to(c, { yPercent: -((d + 10) / 20) * 100, duration: 2.2 + i * .25, ease: 'expo.out', delay: .15 + i * .08 });
+        gsap.to(c, { yPercent: -((d + 10) / 20) * 100, duration: 2.2 + i * .25, ease: 'expo.out', delay: .15 + i * .08, onComplete: () => odoSettle(c, true) });
       }),
     });
   });
