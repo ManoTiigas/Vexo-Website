@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <title>Diagnóstico gratuito — Vexo</title>
+  <meta name="description" content="Responda algumas perguntas e veja em que ponto está a operação da sua empresa e por onde começar." />
+  <link rel="canonical" href="https://www.vexodgt.com.br/diagnostico.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vexo Digital" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://www.vexodgt.com.br/diagnostico.html" />
+  <meta property="og:title" content="Diagnóstico gratuito — Vexo" />
+  <meta property="og:description" content="Responda algumas perguntas e veja em que ponto está a operação da sua empresa e por onde começar." />
+  <meta property="og:image" content="https://www.vexodgt.com.br/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="diagnostico.css" />
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vexo-pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
+</head>
+<body class="page-dg">
+
+  <!-- transição entre páginas -->
+  <div class="pt" data-pt-el aria-hidden="true">
+    <div class="pt__panel"></div>
+    <div class="pt__label"><span class="pt__logo"><img src="assets/vexo-logo-white.svg" alt="" /></span><span class="pt__kicker mono"></span><span class="pt__title"></span></div>
+  </div>
+
+  <header class="dg__top">
+    <a href="index.html" class="dg__logo" aria-label="Vexo — voltar ao início" data-pt="Vexo">
+      <img src="assets/vexo-logo-white.svg" alt="Vexo" width="96" height="19" />
+    </a>
+    <div class="dg__bar" role="progressbar" aria-label="Andamento do diagnóstico" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><i data-bar-fill></i></div>
+    <span class="dg__count mono" data-count></span>
+  </header>
+
+  <main id="main" class="dg">
+    <h1 class="dg__sr">Diagnóstico gratuito da Vexo</h1>
+    <div class="dg__log" data-log aria-live="polite"></div>
+    <section class="dg__result" data-result hidden></section>
+    <noscript><p class="dg__noscript">O diagnóstico precisa de JavaScript. Fale com a gente pelo WhatsApp: +55 81 8510-4573.</p></noscript>
+  </main>
+
+  <div class="dg__dock" data-dock>
+    <div data-input></div>
+    <div class="dg__foot">
+      <button type="button" class="dg__back" data-back hidden>← Voltar uma pergunta</button>
+      <p class="dg__note">Suas respostas só chegam à Vexo quando você as envia pelo WhatsApp.</p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="diagnostico.js" defer></script>
+</body>
+</html>
