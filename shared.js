@@ -139,7 +139,7 @@
     gsap.set(pt, { visibility: 'visible', pointerEvents: 'auto' });
     if (logo) gsap.set(ptLogo, { yPercent: 110 });
     gsap.set(ptKicker, { opacity: 0, y: 12 });
-    gsap.set(words, { yPercent: 110 });
+    gsap.set(words, { yPercent: 150 });
     const tl = gsap.timeline({ onComplete: () => { location.href = url; } });
     tl.fromTo(ptPanel, { clipPath: `circle(0% at ${x}px ${y}px)` },
                        { clipPath: `circle(150% at ${x}px ${y}px)`, duration: 1, ease: 'power3.inOut' })
@@ -165,7 +165,7 @@
     gsap.set(pt, { visibility: 'visible' });
     if (logo) gsap.set(ptLogo, { yPercent: 0 });
     const tl = gsap.timeline({ delay: .2, onComplete: () => { gsap.set(pt, { visibility: 'hidden', pointerEvents: 'none', clearProps: 'clipPath' }); } });
-    tl.to(words, { yPercent: -110, duration: .6, ease: 'power3.in', stagger: .03 }, 0)
+    tl.to(words, { yPercent: -150, duration: .6, ease: 'power3.in', stagger: .03 }, 0)
       .to(logo ? ptLogo : {}, logo ? { yPercent: -110, duration: .6, ease: 'power3.in' } : { duration: 0 }, 0)
       .to(ptKicker, { opacity: 0, y: -10, duration: .4, ease: 'power2.in' }, 0)
       .fromTo(ptPanel, { clipPath: 'inset(0% 0% 0% 0% round 0px)' },
