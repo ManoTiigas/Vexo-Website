@@ -16,7 +16,8 @@
 .dg__log { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
 .dg__log[hidden] { display: none; }
 .dg__row { display: flex; align-items: flex-end; gap: 10px; animation: dg-in 420ms var(--ease-out) both; }
-.dg__avatar { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--blue) url("assets/vexo-mark-white.svg") center / 62% no-repeat; }
+.dg__avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--navy) url("assets/founder-cleber.webp") -38px -11px / 98px auto no-repeat; box-shadow: inset 0 0 0 1px var(--white-12); }
+.dg__name { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 500; color: #9DAAFF; }
 .dg__row--bot:has(+ .dg__row--bot) .dg__avatar { visibility: hidden; }
 .dg__bubble { max-width: min(560px, 85%); padding: 14px 18px; border-radius: 20px 20px 20px 6px; background: var(--black-3); box-shadow: inset 0 0 0 1px var(--white-06); font-size: 15.5px; line-height: 1.55; }
 .dg__bubble strong { font-weight: 600; color: #fff; }

@@ -2,6 +2,8 @@
    Não há servidor: as respostas só saem do navegador pelo link do WhatsApp
    (ou por FORM_ENDPOINT, se um dia for preenchido; nesse caso, atualize o aviso no rodapé). */
 (() => {
+  // quem aparece no chat (a foto está em diagnostico.css). O atendimento é automático e a saudação diz isso.
+  const BOT = 'Cleber';
   const WHATSAPP = '558185104573';
   const FORM_ENDPOINT = '';
 
@@ -102,7 +104,11 @@
     row.dataset.step = i;
     if (who === 'bot') row.appendChild(el('span', 'dg__avatar'));
     const b = el('div', 'dg__bubble');
-    if (who === 'bot') rich(b, content); else b.textContent = content;
+    if (who === 'bot') {
+      // o nome aparece na primeira mensagem de cada sequência
+      if (!log.lastElementChild?.classList.contains('dg__row--bot')) b.appendChild(el('span', 'dg__name', BOT));
+      rich(b, content);
+    } else b.textContent = content;
     row.appendChild(b);
     log.appendChild(row);
   }
@@ -110,7 +116,7 @@
   // o que a Vexo fala no passo i: reação à resposta anterior + pergunta
   function lines(i) {
     const out = [], prev = Q[i - 1];
-    if (i === 0) out.push('Oi! Aqui é a **Vexo**. Em poucos minutos você vê em que ponto está a operação da sua empresa e por onde começar.');
+    if (i === 0) out.push(`Oi! Eu sou o **${BOT}**, founder da Vexo. Este é um atendimento automático: em poucos minutos você vê em que ponto está a operação da sua empresa e por onde começar.`);
     if (prev && prev.echo) { const v = answers['nota_' + prev.key]; out.push(prev.echo[v < 50 ? 0 : v === 50 ? 1 : 2]); }
     if (Q[i]) out.push(Q[i].ask);
     return out;
