@@ -30,5 +30,13 @@
     return fila;
   }
 
+  // cópia local: avisa na tela, para ninguém testar aqui esperando o contato no CRM
+  if (!ligado) addEventListener('DOMContentLoaded', () => {
+    const n = document.createElement('p');
+    n.textContent = 'Cópia de teste: nada é enviado ao CRM. Use vexodgt.com.br';
+    n.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;margin:0;padding:6px 12px;background:#ffb020;color:#000;font:500 13px/1.3 system-ui;text-align:center;pointer-events:none';
+    document.body.append(n);
+  });
+
   window.VexoLead = { utm, novoId, enviar };
 })();
