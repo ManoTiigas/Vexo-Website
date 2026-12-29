@@ -1,11 +1,9 @@
 /* Diagnóstico Vexo: conversa guiada + resultado por área.
-   Não há servidor: as respostas só saem do navegador pelo link do WhatsApp
-   (ou por FORM_ENDPOINT, se um dia for preenchido; nesse caso, atualize o aviso no rodapé). */
+   A partir do WhatsApp informado, cada resposta é salva no CRM (lead.js). */
 (() => {
   // quem aparece no chat (a foto está em diagnostico.css). O atendimento é automático e a saudação diz isso.
   const BOT = 'Cleber';
   const WHATSAPP = '558185104573';
-  const FORM_ENDPOINT = '';
 
   const $ = (s, c = document) => c.querySelector(s);
   const el = (tag, cls, text) => {
@@ -19,11 +17,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // origem do anúncio (ignora marcadores não preenchidos, como {{ad.id}})
-  const utm = {};
-  new URLSearchParams(location.search).forEach((v, k) => {
-    if (/^utm_/.test(k) && v && !v.includes('{{')) utm[k] = v.slice(0, 80);
-  });
+  const { utm, novoId, enviar } = window.VexoLead || { utm: {}, novoId: () => '', enviar: async () => false };
 
   /* perguntas: `area` = vale nota (a posição da opção define 0, 25, 50, 75 ou 100) */
   const Q = [
@@ -79,15 +73,26 @@
   ];
 
   const answers = {};
-  let step = 0, busy = false, run = 0;
+  let step = 0, busy = false, run = 0, envio = novoId();
+
+  function registrar(extra) {
+    if (!answers.nome || !answers.whatsapp) return;
+    const dados = { ...extra };
+    Q.forEach(q => {
+      if (answers[q.key] == null) return;
+      dados[q.key] = answers[q.key];
+      if (q.area) dados['nota_' + q.key] = answers['nota_' + q.key];
+    });
+    enviar(envio, 'diagnostico', dados, !!extra);
+  }
 
   // recarregar a página não perde as respostas; some ao fechar a aba
   const SAVE = 'vexo-diagnostico';
-  const save = () => { try { sessionStorage.setItem(SAVE, JSON.stringify({ step, answers })); } catch (e) {} };
+  const save = () => { try { sessionStorage.setItem(SAVE, JSON.stringify({ step, answers, envio })); } catch (e) {} };
   const load = () => {
     try {
       const d = JSON.parse(sessionStorage.getItem(SAVE) || 'null');
-      if (d && d.step > 0 && d.step <= Q.length && Q.slice(0, d.step).every(q => d.answers[q.key] != null)) { Object.assign(answers, d.answers); step = d.step; }
+      if (d && d.step > 0 && d.step <= Q.length && Q.slice(0, d.step).every(q => d.answers[q.key] != null)) { Object.assign(answers, d.answers); step = d.step; envio = d.envio || envio; }
     } catch (e) {}
   };
 
@@ -224,6 +229,7 @@
     if (q.area) answers['nota_' + q.key] = index * 25;
     bubble('me', value, step);
     step++;
+    if (step < Q.length) registrar();
     if (step < Q.length) ask(); else close();
   }
 
@@ -301,6 +307,7 @@
     const scores = Q.filter(q => q.area).map(q => ({ area: q.area, v: answers['nota_' + q.key] }));
     const total = Math.round(scores.reduce((a, s) => a + s.v, 0) / scores.length);
     const stage = STAGES.find(s => total <= s.max);
+    registrar({ nota: total, estagio: stage.name });
     // a área ligada à dor vem primeiro; depois, a de menor nota
     const pain = PAIN[Q.find(q => q.key === 'dor').opts.indexOf(answers.dor)];
     const weak = scores.filter(s => s.v < 100).sort((a, b) => (b.area === pain) - (a.area === pain) || a.v - b.v).slice(0, 2);
@@ -364,6 +371,7 @@
       Object.keys(answers).forEach(k => delete answers[k]);
       try { sessionStorage.removeItem(SAVE); } catch (e) {}
       document.body.classList.remove('is-result');
+      envio = novoId();
       step = 0; log.innerHTML = ''; log.hidden = false; dock.hidden = false; result.hidden = true; result.innerHTML = '';
       window.scrollTo(0, 0); ask();
     });
@@ -375,10 +383,6 @@
     countUp(score.firstChild, total);
     window.scrollTo(0, 0);
     title.focus({ preventScroll: true });
-
-    if (FORM_ENDPOINT) {
-      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...answers, total, stage: stage.name, ...utm }) }).catch(() => {});
-    }
   }
 
   load();

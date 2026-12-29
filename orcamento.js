@@ -5,10 +5,9 @@
 (() => {
   // Troque pelo número real (só dígitos, com DDI e DDD) — o mesmo do main.js
   const WHATSAPP = '558185104573';
-  // Se tiver um serviço que receba formulários (Formspree, Make, Zapier, API própria),
-  // coloque o endereço aqui: o pedido vai por POST em JSON e o WhatsApp vira só um extra.
-  // Vazio = o pedido sai montado para o WhatsApp da Vexo.
-  const FORM_ENDPOINT = '';
+  // o pedido é salvo no CRM (lead.js) e também sai montado para o WhatsApp
+  const { novoId, enviar } = window.VexoLead || { utm: {}, novoId: () => '', enviar: async () => false };
+  const envio = novoId();
 
   const { $, $$, reduce, hasGsap, rollButtons, splitWords, initNav } = window.Vexo;
   const root = document.documentElement;
@@ -144,12 +143,10 @@
     ].join('\n');
   }
 
-  function showDone(d, viaWhats, wa) {
+  function showDone(d, wa) {
     const first = d.nome.split(/\s+/)[0];
     $('[data-oc-done-title]').textContent = `Recebido, ${first}.`;
-    $('[data-oc-done-text]').textContent = viaWhats
-      ? 'Abrimos o WhatsApp com o seu pedido já escrito. É só enviar a mensagem e a gente responde por lá. Se a janela não abriu, use o botão abaixo.'
-      : 'Recebemos o seu pedido. Vamos ler com calma e responder pelo WhatsApp ou e-mail que você informou.';
+    $('[data-oc-done-text]').textContent = 'Abrimos o WhatsApp com o seu pedido já escrito. É só enviar a mensagem e a gente responde por lá. Se a janela não abriu, use o botão abaixo.';
     const b = $('[data-whatsapp-done]'); b.href = wa;
     b.hidden = false;
     form.hidden = true; done.hidden = false;
@@ -174,20 +171,10 @@
     const d = buildData();
     const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(toMessage(d))}`;
 
-    if (FORM_ENDPOINT) {
-      form.classList.add('is-sending');
-      try {
-        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
-        if (!r.ok) throw new Error(r.status);
-        showDone(d, false, wa);
-      } catch (err) {
-        form.classList.remove('is-sending');
-        setError(fieldOf(form.elements.mensagem), 'Não deu para enviar agora. Tente de novo ou chame no WhatsApp.');
-      }
-      return;
-    }
+    const salvo = enviar(envio, 'proposta', { ...d, solucoes: d.solucoes.join(', ') }, true);
     window.open(wa, '_blank', 'noopener');
-    showDone(d, true, wa);
+    showDone(d, wa);
+    if (await salvo) $('[data-oc-done-text]').textContent = 'Seu pedido já está com a gente e vamos responder pelo WhatsApp ou e-mail que você informou. Para adiantar a conversa, envie a mensagem que abrimos no WhatsApp.';
   });
 
   /* ---------- animação de entrada ---------- */
